@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
@@ -55,13 +55,16 @@
       border-radius: 6px;
     }
     h1 {
-      font-family: "Fraunces", Georgia, serif;
+      font-family: Arial, Helvetica, sans-serif;
       font-size: clamp(30px, 4.8vw, 48px);
       line-height: 1.1;
       margin: 0 0 10px;
       letter-spacing: -0.4px;
+      text-transform: uppercase;
+      text-decoration: underline;
+      text-underline-offset: 5px;
     }
-    .header p { margin: 0; color: #fff8f0; max-width: 760px; font-size: 14px; font-weight: bold; font-style: italic; }
+    .header p { margin: 0; color: #fff8f0; max-width: 760px; font-size: 14px; font-weight: bold; font-style: italic; text-transform: uppercase; text-decoration: underline; text-underline-offset: 2px; }
     .header-meta {
       font-size: 14px;
       color: #fff8f0;
@@ -102,7 +105,7 @@
     /* Sections */
     main { padding: 28px 0 48px; }
     .section { margin-bottom: 28px; padding: 22px; background: #fffaf5; border: 1px solid #f2dcc6; border-radius: 18px; box-shadow: 0 2px 8px rgba(90,40,0,0.04); }
-    .section-intro { background: #fff1e3; border: 1px solid #f2d2b2; border-left: 6px solid #e65100; border-radius: 10px; padding: 14px 16px; margin-bottom: 20px; font-size: 14px; color: #5a3318; }
+    .section-intro { background: #fff1e3; border: 1px solid #f2d2b2; border-left: 8px solid #e65100; border-radius: 12px; padding: 20px 22px; margin-bottom: 22px; font-size: 16px; color: #5a3318; line-height: 1.7; box-shadow: 0 2px 8px rgba(90,40,0,0.05); }
     .section-intro strong { color: #bf360c; }
     .section-title {
       display: flex;
@@ -119,8 +122,11 @@
       line-height: 1.2;
       color: #bf360c;
       font-weight: 700;
+      text-transform: uppercase;
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
-    .section-title p { margin: 4px 0 0; color: var(--muted); font-size: 14px; font-weight: bold; font-style: italic; }
+    .section-title p { margin: 8px 0 0; color: var(--muted); font-size: 14px; font-weight: bold; font-style: italic; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; }
     .pill { display: none !important; }
 
     /* KPI */
@@ -145,6 +151,9 @@
       min-height: 36px;
       font-weight: bold;
       font-style: italic;
+      text-transform: uppercase;
+      text-decoration: underline;
+      text-underline-offset: 2px;
     }
     .kpi-value {
       font-family: Arial, Helvetica, sans-serif;
@@ -177,6 +186,9 @@
       padding-bottom: 8px;
       border-bottom: 2px solid #ffe0c2;
       font-weight: 700;
+      text-transform: uppercase;
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
     .card .desc {
       margin: 0 0 16px;
@@ -184,6 +196,9 @@
       color: var(--muted);
       font-weight: bold;
       font-style: italic;
+      text-transform: uppercase;
+      text-decoration: underline;
+      text-underline-offset: 2px;
     }
     .chart-wrap { position: relative; width: 100%; height: 320px; }
     .card h3 { font-size: 18px; }
@@ -281,10 +296,7 @@
   </nav>
 
   <main class="container">
-    <div class="section-intro" style="margin-top:24px;">
-      <strong>Cómo usar este tablero:</strong> empezá por el resumen para ver los números principales. Después bajá por cada sección para ver el detalle por provincias, servicios, población, educación y Catamarca. Podés pasar el mouse sobre los gráficos para ver los datos.
-    </div>
-    <!-- RESUMEN / KPIs -->
+<!-- RESUMEN / KPIs -->
     <section class="section" id="resumen">
       <div class="section-title">
         <div>
@@ -538,33 +550,59 @@
       `).join('');
     }
 
-    // Histórico
+    // Histórico (animado: muestra cómo sube la población)
     function chartHistorico() {
-      new Chart(document.getElementById('chartHistorico'), {
+      const labelsFull = CENSO.censos_historicos.map(d => d.anio);
+      const valuesFull = CENSO.censos_historicos.map(d => d.poblacion);
+      const ctx = document.getElementById('chartHistorico');
+
+      const chart = new Chart(ctx, {
         type: 'line',
         data: {
-          labels: CENSO.censos_historicos.map(d => d.anio),
+          labels: [labelsFull[0]],
           datasets: [{
             label: 'Población total',
-            data: CENSO.censos_historicos.map(d => d.poblacion),
+            data: [valuesFull[0]],
             borderColor: '#e65100',
             backgroundColor: 'rgba(230,81,0,0.12)',
             fill: true,
             tension: 0.3,
-            pointRadius: 3,
-            pointHoverRadius: 5
+            pointRadius: 4,
+            pointHoverRadius: 6
           }]
         },
         options: {
           responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ' ' + fmt.format(ctx.parsed.y) + ' habitantes' } } },
+          animation: { duration: 450 },
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: c => ' ' + fmt.format(c.parsed.y) + ' habitantes' } }
+          },
           scales: {
-            y: { ticks: { callback: v => compact(v) } }
+            x: { ticks: { maxRotation: 0 } },
+            y: {
+              min: 0,
+              suggestedMax: Math.max(...valuesFull) * 1.05,
+              ticks: { callback: v => compact(v) }
+            }
           }
         }
       });
-    }
 
+      let i = 1;
+      const timer = setInterval(() => {
+        if (i >= valuesFull.length) {
+          clearInterval(timer);
+          chart.data.datasets[0].pointRadius = labelsFull.map((_, idx) => idx === valuesFull.length - 1 ? 6 : 3);
+          chart.update();
+          return;
+        }
+        chart.data.labels.push(labelsFull[i]);
+        chart.data.datasets[0].data.push(valuesFull[i]);
+        chart.update();
+        i += 1;
+      }, 650);
+    }
     // Radar Catamarca vs país (reemplazado por barras comparativas para mejor lectura)
     function chartRadar() {
       const labels = CENSO.catamarca_vs_pais.map(d => d.indicador
@@ -976,3 +1014,4 @@
   </script>
 </body>
 </html>
+
