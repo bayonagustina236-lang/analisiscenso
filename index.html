@@ -12,47 +12,47 @@
   <script src="./data.js"></script>
   <style>
     :root {
-      --bg: #c8e6c9;
+      --bg: #fff3e0;
       --paper: #ffffff;
-      --ink: #1f2d1f;
-      --muted: #3f5a3f;
-      --line: #b7d4ac;
-      --green: #2e7d32;
-      --green-soft: #e8f5e9;
-      --teal: #4d8f82;
-      --sand: #d9a66a;
-      --coral: #d97a6a;
-      --blue: #5b7fb8;
-      --slate: #7a8a97;
-      --radius: 16px;
-      --shadow: 0 6px 20px rgba(31,45,42,0.08);
+      --ink: #2b1a0f;
+      --muted: #6a3f1f;
+      --line: #f2d3b3;
+      --primary: #e65100;
+      --primary-dark: #bf360c;
+      --soft: #fff8f1;
+      --radius: 14px;
+      --shadow: 0 6px 18px rgba(90, 40, 0, 0.10);
     }
     * { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif !important; }
+    html, body, button, input, select, textarea, table, th, td { font-family: Arial, Helvetica, sans-serif !important; font-size: 14px; }
     body {
       margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 14px;
-      background: #c8e6c9;
+      background: var(--bg);
       color: var(--ink);
-      line-height: 1.5;
+      line-height: 1.6;
+      font-size: 14px;
     }
     .container { width: min(1280px, calc(100% - 48px)); margin: 0 auto; }
 
     /* Header */
     .header {
-      background: linear-gradient(135deg, #234e46 0%, #2f6f62 55%, #4a8a7a 100%);
+      background: linear-gradient(135deg, #bf360c 0%, #e65100 45%, #fb8c00 100%);
       color: #fff;
-      padding: 36px 0 28px;
+      padding: 32px 0 28px;
+      border-bottom: 5px solid #ffcc80;
     }
     .header-inner { display: flex; justify-content: space-between; gap: 24px; align-items: flex-end; flex-wrap: wrap; }
     .eyebrow {
       display: inline-block;
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: #cfe3dd;
+      color: #fff3e0;
       margin-bottom: 10px;
+      background: rgba(0,0,0,0.12);
+      padding: 6px 10px;
+      border-radius: 6px;
     }
     h1 {
       font-family: "Fraunces", Georgia, serif;
@@ -61,24 +61,25 @@
       margin: 0 0 10px;
       letter-spacing: -0.4px;
     }
-    .header p { margin: 0; color: #dceae6; max-width: 720px; font-size: 14px; font-weight: bold; font-style: italic; }
+    .header p { margin: 0; color: #fff8f0; max-width: 760px; font-size: 14px; font-weight: bold; font-style: italic; }
     .header-meta {
-      font-size: 13px;
-      color: #d2e3de;
-      background: rgba(255,255,255,0.1);
-      padding: 10px 14px;
+      font-size: 14px;
+      color: #fff8f0;
+      background: rgba(255,255,255,0.14);
+      padding: 12px 16px;
       border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
     }
     .header-meta strong { color: #fff; }
 
     /* Nav */
     .subnav {
-      background: #f1f8e9;
-      border-bottom: 1px solid var(--line);
+      background: #fff7ef;
+      border-bottom: 2px solid #f2cfa8;
       position: sticky;
       top: 0;
       z-index: 20;
+      box-shadow: 0 2px 8px rgba(90,40,0,0.06);
     }
     .subnav-inner {
       display: flex;
@@ -89,17 +90,20 @@
     }
     .subnav a {
       text-decoration: none;
-      color: var(--muted);
+      color: #8a3d00;
       font-size: 14px;
-      font-weight: 600;
-      padding: 8px 12px;
+      font-weight: 700;
+      padding: 10px 14px;
       border-radius: 8px;
+      border: 1px solid transparent;
     }
-    .subnav a:hover { background: #f2f6f5; color: var(--ink); }
+    .subnav a:hover { background: #ffe6cc; color: #bf360c; border-color: #f2cfa8; }
 
     /* Sections */
     main { padding: 28px 0 48px; }
-    .section { margin-bottom: 28px; }
+    .section { margin-bottom: 28px; padding: 22px; background: #fffaf5; border: 1px solid #f2dcc6; border-radius: 18px; box-shadow: 0 2px 8px rgba(90,40,0,0.04); }
+    .section-intro { background: #fff1e3; border: 1px solid #f2d2b2; border-left: 6px solid #e65100; border-radius: 10px; padding: 14px 16px; margin-bottom: 20px; font-size: 14px; color: #5a3318; }
+    .section-intro strong { color: #bf360c; }
     .section-title {
       display: flex;
       align-items: flex-end;
@@ -109,20 +113,15 @@
       flex-wrap: wrap;
     }
     .section-title h2 {
-      font-family: "Fraunces", Georgia, serif;
+      font-family: Arial, Helvetica, sans-serif;
       font-size: 28px;
       margin: 0;
       line-height: 1.2;
+      color: #bf360c;
+      font-weight: 700;
     }
     .section-title p { margin: 4px 0 0; color: var(--muted); font-size: 14px; font-weight: bold; font-style: italic; }
-    .pill {
-      font-size: 12px;
-      color: var(--muted);
-      background: #f0f4f3;
-      padding: 6px 10px;
-      border-radius: 999px;
-      border: 1px solid #e3eae8;
-    }
+    .pill { display: none !important; }
 
     /* KPI */
     .kpi-grid {
@@ -132,8 +131,9 @@
       margin-bottom: 16px;
     }
     .kpi {
-      background: var(--paper);
-      border: 1px solid var(--line);
+      background: linear-gradient(180deg, #ffffff 0%, #fff6ee 100%);
+      border: 1px solid #f0d6be;
+      border-top: 5px solid #ef6c00;
       border-radius: var(--radius);
       padding: 20px;
       box-shadow: var(--shadow);
@@ -147,11 +147,12 @@
       font-style: italic;
     }
     .kpi-value {
-      font-family: "Fraunces", Georgia, serif;
+      font-family: Arial, Helvetica, sans-serif;
       font-size: 30px;
       line-height: 1.1;
-      color: var(--green);
+      color: #d84315;
       margin-bottom: 6px;
+      font-weight: 700;
     }
     .kpi-sub { font-size: 12px; color: #7a8682; }
     .kpi-sub strong { color: #4f5e59; }
@@ -162,16 +163,20 @@
     .grid-2-1 { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
     .card {
       background: var(--paper);
-      border: 1px solid var(--line);
+      border: 1px solid #efcfb3;
       border-radius: var(--radius);
       padding: 22px;
       box-shadow: var(--shadow);
       min-width: 0;
     }
     .card h3 {
-      margin: 0 0 4px;
-      font-size: 17px;
-      font-family: "Fraunces", Georgia, serif;
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #bf360c;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #ffe0c2;
+      font-weight: 700;
     }
     .card .desc {
       margin: 0 0 16px;
@@ -192,18 +197,18 @@
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 10px 10px; text-align: left; border-bottom: 1px solid #e9eeec; }
     th {
-      font-size: 12px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      font-size: 14px;
+      color: #7a3d10;
+      text-transform: none;
+      letter-spacing: 0;
       font-weight: 700;
-      background: #f8faf9;
+      background: #fff0df;
     }
-    tr:hover td { background: #fbfdfc; }
+    tr:hover td { background: #fff8f2; }
     .num { text-align: right; font-variant-numeric: tabular-nums; }
     .bar-cell { min-width: 140px; }
     .mini-bar-bg { background: #edf2f0; border-radius: 999px; height: 8px; width: 100%; overflow: hidden; }
-    .mini-bar { height: 8px; border-radius: 999px; background: linear-gradient(90deg, #5a9a8a, #2f6f62); }
+    .mini-bar { height: 8px; border-radius: 999px; background: linear-gradient(90deg, #ffb74d, #e65100); }
 
     /* Controls */
     .controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
@@ -221,11 +226,12 @@
     /* Footer */
     .footer {
       padding: 24px 0 40px;
-      color: var(--muted);
-      font-size: 13px;
-      border-top: 1px solid var(--line);
+      color: #6b4f36;
+      font-size: 14px;
+      border-top: 2px solid #f0d4b8;
+      background: #fff8f1;
     }
-    .footer a { color: var(--green); }
+    .footer a { color: #d84315; font-weight: 700; }
     .footer p { margin: 0 0 6px; }
 
     @media (max-width: 1100px) {
@@ -265,25 +271,29 @@
 
   <nav class="subnav">
     <div class="container subnav-inner">
-      <a href="#resumen">Resumen</a>
-      <a href="#provincias">Provincias</a>
-      <a href="#territorio">Territorio y servicios</a>
-      <a href="#poblacion">Población</a>
-      <a href="#educacion">Educación</a>
-      <a href="#catamarca">Catamarca</a>
+      <a href="#resumen">1. Resumen</a>
+      <a href="#provincias">2. Provincias</a>
+      <a href="#territorio">3. Servicios</a>
+      <a href="#poblacion">4. Población</a>
+      <a href="#educacion">5. Educación</a>
+      <a href="#catamarca">6. Catamarca</a>
     </div>
   </nav>
 
   <main class="container">
+    <div class="section-intro" style="margin-top:24px;">
+      <strong>Cómo usar este tablero:</strong> empezá por el resumen para ver los números principales. Después bajá por cada sección para ver el detalle por provincias, servicios, población, educación y Catamarca. Podés pasar el mouse sobre los gráficos para ver los datos.
+    </div>
     <!-- RESUMEN / KPIs -->
     <section class="section" id="resumen">
       <div class="section-title">
         <div>
-          <h2>Resumen general</h2>
+          <h2>1. Resumen general</h2>
           <p>Indicadores clave de Argentina y Catamarca (Censo 2022).</p>
         </div>
-        <span class="pill">KPI</span>
+        <span class="pill"></span>
       </div>
+      <div class="section-intro">Acá se ven los números más importantes del censo para comparar Argentina y Catamarca.</div>
       <div class="kpi-grid" id="kpi-grid"></div>
       <div class="grid-2">
         <div class="card">
@@ -303,11 +313,12 @@
     <section class="section" id="provincias">
       <div class="section-title">
         <div>
-          <h2>Provincias</h2>
+          <h2>2. Provincias</h2>
           <p>Población, crecimiento y distribución por jurisdicción.</p>
         </div>
-        <span class="pill">Barras · Tabla</span>
+        <span class="pill"></span>
       </div>
+      <div class="section-intro">En esta sección podés comparar cuánta gente vive en cada provincia y cuánto creció la población entre 2010 y 2022.</div>
       <div class="card" style="margin-bottom:20px;">
         <h3>Población por provincia (2022)</h3>
         <p class="desc">Ordenado de mayor a menor. Pasá el mouse para ver el detalle.</p>
@@ -344,11 +355,12 @@
     <section class="section" id="territorio">
       <div class="section-title">
         <div>
-          <h2>Territorio y servicios</h2>
-          <p>Densidad, acceso a internet y condiciones de los hogares por provincia.</p>
+          <h2>3. Territorio y servicios</h2>
+          <p>Acceso a internet, combustible para cocinar y servicios básicos por provincia.</p>
         </div>
-        <span class="pill">Dispersión · Barras apiladas · Mapa de calor</span>
+        <span class="pill"></span>
       </div>
+      <div class="section-intro">Esta sección muestra cómo viven los hogares: internet, con qué cocinan y qué servicios básicos tienen en cada provincia.</div>
       <div class="grid-2" style="margin-bottom:20px;">
         <div class="card">
           <h3>Internet en la vivienda por provincia</h3>
@@ -393,11 +405,12 @@
     <section class="section" id="poblacion">
       <div class="section-title">
         <div>
-          <h2>Población</h2>
+          <h2>4. Población</h2>
           <p>Estructura por edad, sexo y cobertura de salud.</p>
         </div>
-        <span class="pill">Pirámide · Dona · Líneas</span>
+        <span class="pill"></span>
       </div>
+      <div class="section-intro">Acá podés ver la población por edades, por sexo, la cobertura de salud y cómo cambió la cantidad de personas mayores de 65 años.</div>
       <div class="grid-2" style="margin-bottom:20px;">
         <div class="card">
           <h3>Pirámide de población (Argentina)</h3>
@@ -424,11 +437,12 @@
     <section class="section" id="educacion">
       <div class="section-title">
         <div>
-          <h2>Educación</h2>
+          <h2>5. Educación</h2>
           <p>Nivel educativo alcanzado de la población (total del país, 2022).</p>
         </div>
-        <span class="pill">Embudo · Barras apiladas</span>
+        <span class="pill"></span>
       </div>
+      <div class="section-intro">Esta sección muestra hasta qué nivel de estudio llegó la población que ya no asiste a la escuela.</div>
       <div class="grid-2">
         <div class="card">
           <h3>Recorrido educativo (embudo)</h3>
@@ -447,11 +461,12 @@
     <section class="section" id="catamarca">
       <div class="section-title">
         <div>
-          <h2>Catamarca en detalle</h2>
+          <h2>6. Catamarca en detalle</h2>
           <p>Población por departamento (censos 2010 y 2022).</p>
         </div>
-        <span class="pill">Barras · Tabla</span>
+        <span class="pill"></span>
       </div>
+      <div class="section-intro">Acá se ve el detalle de Catamarca: cuánta población tiene cada departamento y cómo cambió entre 2010 y 2022.</div>
       <div class="grid-2">
         <div class="card">
           <h3>Población por departamento (2022)</h3>
@@ -484,21 +499,21 @@
       return fmt.format(n);
     };
     const colors = {
-      green: '#2f6f62',
-      teal: '#5aa897',
-      tealLight: '#9bcfc3',
-      sand: '#d9a66a',
-      coral: '#d97a6a',
-      blue: '#5b7fb8',
-      slate: '#8a98a5',
-      light: '#d7e5e1',
-      palette: ['#2f6f62','#5aa897','#8bc7b8','#d9a66a','#d97a6a','#5b7fb8','#8a98a5','#b7c7a3','#e3c98a','#c48b84']
+      green: '#e65100',
+      teal: '#fb8c00',
+      tealLight: '#ffcc80',
+      sand: '#ffb74d',
+      coral: '#bf360c',
+      blue: '#8d6e63',
+      slate: '#a1887f',
+      light: '#ffe0b2',
+      palette: ['#e65100','#fb8c00','#ffb74d','#ffcc80','#bf360c','#d84315','#8d6e63','#6d4c41','#ff8a65','#ffa726']
     };
 
     Chart.defaults.font.family = 'Arial, Helvetica, sans-serif';
     Chart.defaults.font.size = 14;
-    Chart.defaults.color = '#2f3a2f';
-    Chart.defaults.scale.grid.color = '#e8eeee';
+    Chart.defaults.color = '#4a2a12';
+    Chart.defaults.scale.grid.color = '#f3dcc8';
     Chart.defaults.plugins.legend.labels.boxWidth = 12;
     Chart.defaults.plugins.legend.labels.usePointStyle = true;
 
@@ -532,8 +547,8 @@
           datasets: [{
             label: 'Población total',
             data: CENSO.censos_historicos.map(d => d.poblacion),
-            borderColor: colors.green,
-            backgroundColor: 'rgba(47,111,98,0.12)',
+            borderColor: '#e65100',
+            backgroundColor: 'rgba(230,81,0,0.12)',
             fill: true,
             tension: 0.3,
             pointRadius: 3,
@@ -565,8 +580,8 @@
         data: {
           labels,
           datasets: [
-            { label: 'Argentina', data: CENSO.catamarca_vs_pais.map(d => d.argentina), backgroundColor: '#1565c0', borderRadius: 4 },
-            { label: 'Catamarca', data: CENSO.catamarca_vs_pais.map(d => d.catamarca), backgroundColor: '#ef6c00', borderRadius: 4 }
+            { label: 'Argentina', data: CENSO.catamarca_vs_pais.map(d => d.argentina), backgroundColor: '#fb8c00', borderRadius: 5 },
+            { label: 'Catamarca', data: CENSO.catamarca_vs_pais.map(d => d.catamarca), backgroundColor: '#bf360c', borderRadius: 5 }
           ]
         },
         options: {
@@ -590,7 +605,7 @@
           datasets: [{
             label: 'Población 2022',
             data: sorted.map(d => d.poblacion_2022),
-            backgroundColor: sorted.map(d => d.provincia === 'Catamarca' ? colors.sand : colors.green),
+            backgroundColor: sorted.map(d => d.provincia === 'Catamarca' ? '#bf360c' : '#fb8c00'),
             borderRadius: 4
           }]
         },
@@ -615,7 +630,7 @@
           datasets: [{
             label: 'Crecimiento %',
             data: sorted.map(d => d.crecimiento),
-            backgroundColor: sorted.map(d => d.provincia === 'Catamarca' ? colors.sand : (d.crecimiento >= 12.2 ? colors.green : colors.teal)),
+            backgroundColor: sorted.map(d => d.provincia === 'Catamarca' ? '#bf360c' : (d.crecimiento >= 12.2 ? '#e65100' : '#ffb74d')),
             borderRadius: 4
           }]
         },
@@ -660,7 +675,7 @@
           datasets: [{
             label: '% hogares con internet',
             data: rows.map(d => d.internet),
-            backgroundColor: rows.map(d => d.provincia === 'Catamarca' ? '#ef6c00' : '#2e7d32'),
+            backgroundColor: rows.map(d => d.provincia === 'Catamarca' ? '#bf360c' : '#fb8c00'),
             borderRadius: 4
           }]
         },
@@ -693,7 +708,7 @@
       const values = [cat.gas_garrafa, cat.gas_red, cat.lena_carbon, cat.gas_tubo_granel, cat.electricidad, cat.otro];
       new Chart(document.getElementById('chartCocinaCat'), {
         type: 'doughnut',
-        data: { labels, datasets: [{ data: values, backgroundColor: [colors.sand, colors.green, colors.coral, colors.teal, colors.blue, colors.slate], borderWidth: 2, borderColor: '#fff' }] },
+        data: { labels, datasets: [{ data: values, backgroundColor: ['#ffb74d', '#e65100', '#6d4c41', '#fb8c00', '#ffcc80', '#a1887f'], borderWidth: 2, borderColor: '#fff' }] },
         options: {
           responsive: true, maintainAspectRatio: false,
           plugins: {
@@ -741,22 +756,24 @@
       const cols = ['agua_red','cloaca','gas_red','internet','computadora'];
       const tbody = document.querySelector('#tablaServicios tbody');
       const colorFor = (v) => {
-        // 0 -> pale, 100 -> deep green
+        // Escala naranja: valor bajo = claro, valor alto = naranja intenso
         const t = Math.max(0, Math.min(100, v)) / 100;
-        const r = Math.round(240 - t * (240 - 47));
-        const g = Math.round(245 - t * (245 - 111));
-        const b = Math.round(243 - t * (243 - 98));
-        const text = t > 0.6 ? '#fff' : '#2f3a37';
+        const r = Math.round(255 - t * (255 - 191));
+        const g = Math.round(244 - t * (244 - 54));
+        const b = Math.round(224 - t * (224 - 12));
+        const text = t > 0.55 ? '#ffffff' : '#000000';
         return { bg: `rgb(${r},${g},${b})`, text };
       };
       tbody.innerHTML = CENSO.servicios.map(d => {
-        const highlight = d.provincia === 'Catamarca' ? ' style="font-weight:700;"' : '';
+        const provStyle = d.provincia === 'Catamarca'
+          ? ' style="font-weight:700;color:#000000;background:#ffffff;"'
+          : ' style="color:#000000;background:#ffffff;"';
         const cells = cols.map(c => {
           const v = d[c];
           const cstyle = colorFor(v);
-          return `<td class="num" style="background:${cstyle.bg};color:${cstyle.text};font-weight:600;">${fmt1.format(v)}%</td>`;
+          return `<td class="num" style="background:${cstyle.bg};color:${cstyle.text};font-weight:700;">${fmt1.format(v)}%</td>`;
         }).join('');
-        return `<tr${highlight}><td>${d.provincia}</td>${cells}</tr>`;
+        return `<tr><td${provStyle}>${d.provincia}</td>${cells}</tr>`;
       }).join('');
     }
 
@@ -768,8 +785,8 @@
         data: {
           labels,
           datasets: [
-            { label: 'Varones', data: CENSO.edades.map(d => -d.varones), backgroundColor: '#7aa9c7', borderRadius: 3 },
-            { label: 'Mujeres', data: CENSO.edades.map(d => d.mujeres), backgroundColor: '#d9897e', borderRadius: 3 }
+            { label: 'Varones', data: CENSO.edades.map(d => -d.varones), backgroundColor: '#fb8c00', borderRadius: 4 },
+            { label: 'Mujeres', data: CENSO.edades.map(d => d.mujeres), backgroundColor: '#bf360c', borderRadius: 4 }
           ]
         },
         options: {
@@ -797,7 +814,7 @@
         type: 'doughnut',
         data: {
           labels,
-          datasets: [{ data: rows.map(d => d.argentina), backgroundColor: ['#6a1b9a', '#00897b', '#f9a825', '#e53935'], borderWidth: 2, borderColor: '#fff' }]
+          datasets: [{ data: rows.map(d => d.argentina), backgroundColor: ['#e65100', '#ffb74d', '#6d4c41', '#d84315'], borderWidth: 2, borderColor: '#fff' }]
         },
         options: {
           responsive: true, maintainAspectRatio: false,
@@ -817,7 +834,7 @@
         type: 'doughnut',
         data: {
           labels,
-          datasets: [{ data: rows.map(d => d.argentina), backgroundColor: ['#d9897e', '#7aa9c7'], borderWidth: 2, borderColor: '#fff' }]
+          datasets: [{ data: rows.map(d => d.argentina), backgroundColor: ['#bf360c', '#ffb74d'], borderWidth: 2, borderColor: '#fff' }]
         },
         options: {
           responsive: true, maintainAspectRatio: false,
@@ -836,8 +853,8 @@
         data: {
           labels: CENSO.mayores_65.map(d => d.anio),
           datasets: [
-            { label: 'Argentina', data: CENSO.mayores_65.map(d => d.argentina), borderColor: colors.blue, backgroundColor: 'rgba(91,127,184,0.1)', tension: 0.25, pointRadius: 4 },
-            { label: 'Catamarca', data: CENSO.mayores_65.map(d => d.catamarca), borderColor: colors.sand, backgroundColor: 'rgba(217,166,106,0.1)', tension: 0.25, pointRadius: 4 }
+            { label: 'Argentina', data: CENSO.mayores_65.map(d => d.argentina), borderColor: '#e65100', backgroundColor: 'rgba(230,81,0,0.10)', tension: 0.25, pointRadius: 4 },
+            { label: 'Catamarca', data: CENSO.mayores_65.map(d => d.catamarca), borderColor: '#6d4c41', backgroundColor: 'rgba(109,76,65,0.10)', tension: 0.25, pointRadius: 4 }
           ]
         },
         options: {
@@ -858,7 +875,7 @@
           datasets: [{
             label: 'Personas',
             data: rows.map(d => d.personas),
-            backgroundColor: ['#2f6f62','#4f8f7f','#74ab98','#9bc5b4','#c6ddd4'],
+            backgroundColor: ['#bf360c','#e65100','#f57c00','#ffb74d','#ffe0b2'],
             borderRadius: 6
           }]
         },
@@ -879,8 +896,8 @@
         data: {
           labels: rows.map(d => d.nivel),
           datasets: [
-            { label: 'Completo', data: rows.map(d => d.completo || 0), backgroundColor: colors.green, borderRadius: 4 },
-            { label: 'Incompleto', data: rows.map(d => d.incompleto || 0), backgroundColor: colors.sand, borderRadius: 4 }
+            { label: 'Completo', data: rows.map(d => d.completo || 0), backgroundColor: '#e65100', borderRadius: 5 },
+            { label: 'Incompleto', data: rows.map(d => d.incompleto || 0), backgroundColor: '#ffcc80', borderRadius: 5 }
           ]
         },
         options: {
@@ -902,8 +919,8 @@
         data: {
           labels: sorted.map(d => d.departamento),
           datasets: [
-            { label: '2010', data: sorted.map(d => d.poblacion_2010), backgroundColor: '#cfdad6', borderRadius: 4 },
-            { label: '2022', data: sorted.map(d => d.poblacion_2022), backgroundColor: colors.green, borderRadius: 4 }
+            { label: '2010', data: sorted.map(d => d.poblacion_2010), backgroundColor: '#ffe0b2', borderRadius: 5 },
+            { label: '2022', data: sorted.map(d => d.poblacion_2022), backgroundColor: '#e65100', borderRadius: 5 }
           ]
         },
         options: {
@@ -924,7 +941,7 @@
           datasets: [{
             label: 'Variación %',
             data: sorted.map(d => d.variacion_pct),
-            backgroundColor: sorted.map(d => d.variacion_pct >= 0 ? colors.teal : colors.coral),
+            backgroundColor: sorted.map(d => d.variacion_pct >= 0 ? '#f57c00' : '#6d4c41'),
             borderRadius: 4
           }]
         },
