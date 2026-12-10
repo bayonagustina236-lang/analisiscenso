@@ -972,26 +972,40 @@
 
     function chartDeptosVar() {
       const sorted = [...CENSO.deptos_catamarca].sort((a,b) => b.variacion_pct - a.variacion_pct);
-      new Chart(document.getElementById('chartDeptosVar'), {
+      const labels = sorted.map(d => d.departamento);
+      const values = sorted.map(d => d.variacion_pct);
+      const colorsArr = sorted.map(d => d.variacion_pct >= 0 ? '#f57c00' : '#6d4c41');
+      const chart = new Chart(document.getElementById('chartDeptosVar'), {
         type: 'bar',
         data: {
-          labels: sorted.map(d => d.departamento),
+          labels: labels,
           datasets: [{
             label: 'Variación %',
-            data: sorted.map(d => d.variacion_pct),
-            backgroundColor: sorted.map(d => d.variacion_pct >= 0 ? '#f57c00' : '#6d4c41'),
+            data: values.map(() => 0),
+            backgroundColor: colorsArr,
             borderRadius: 4
           }]
         },
         options: {
           indexAxis: 'y',
           responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${fmt1.format(ctx.parsed.x)}% (${fmt.format(sorted[ctx.dataIndex].variacion_abs)} personas)` } } },
-          scales: { x: { ticks: { callback: v => v + '%' } } }
+          animation: { duration: 450 },
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: ctx => ' ' + fmt1.format(values[ctx.dataIndex]) + '% (' + fmt.format(sorted[ctx.dataIndex].variacion_abs) + ' personas)' } }
+          },
+          scales: { x: { ticks: { callback: v => v + '%' }, suggestedMax: Math.max(...values) * 1.15 } }
         }
       });
-    }
 
+      let i = 0;
+      const timer = setInterval(() => {
+        if (i >= values.length) { clearInterval(timer); return; }
+        chart.data.datasets[0].data[i] = values[i];
+        chart.update();
+        i += 1;
+      }, 180);
+    }
     // Init
     renderKPIs();
     chartHistorico();
@@ -1014,4 +1028,5 @@
   </script>
 </body>
 </html>
+
 
