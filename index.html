@@ -12,26 +12,27 @@
   <script src="./data.js"></script>
   <style>
     :root {
-      --bg: #f6f8f7;
+      --bg: #c8e6c9;
       --paper: #ffffff;
-      --ink: #1f2d2a;
-      --muted: #5f6f6a;
-      --line: #dbe5e1;
-      --green: #2f6f62;
-      --green-soft: #e8f2ef;
+      --ink: #1f2d1f;
+      --muted: #3f5a3f;
+      --line: #b7d4ac;
+      --green: #2e7d32;
+      --green-soft: #e8f5e9;
       --teal: #4d8f82;
       --sand: #d9a66a;
       --coral: #d97a6a;
       --blue: #5b7fb8;
       --slate: #7a8a97;
       --radius: 16px;
-      --shadow: 0 6px 20px rgba(31,45,42,0.06);
+      --shadow: 0 6px 20px rgba(31,45,42,0.08);
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif !important; }
     body {
       margin: 0;
-      font-family: "DM Sans", system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      background: #c8e6c9;
       color: var(--ink);
       line-height: 1.5;
     }
@@ -60,7 +61,7 @@
       margin: 0 0 10px;
       letter-spacing: -0.4px;
     }
-    .header p { margin: 0; color: #dceae6; max-width: 720px; font-size: 16px; }
+    .header p { margin: 0; color: #dceae6; max-width: 720px; font-size: 14px; font-weight: bold; font-style: italic; }
     .header-meta {
       font-size: 13px;
       color: #d2e3de;
@@ -73,7 +74,7 @@
 
     /* Nav */
     .subnav {
-      background: #fff;
+      background: #f1f8e9;
       border-bottom: 1px solid var(--line);
       position: sticky;
       top: 0;
@@ -113,7 +114,7 @@
       margin: 0;
       line-height: 1.2;
     }
-    .section-title p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+    .section-title p { margin: 4px 0 0; color: var(--muted); font-size: 14px; font-weight: bold; font-style: italic; }
     .pill {
       font-size: 12px;
       color: var(--muted);
@@ -138,10 +139,12 @@
       box-shadow: var(--shadow);
     }
     .kpi-label {
-      font-size: 13px;
+      font-size: 14px;
       color: var(--muted);
       margin-bottom: 8px;
       min-height: 36px;
+      font-weight: bold;
+      font-style: italic;
     }
     .kpi-value {
       font-family: "Fraunces", Georgia, serif;
@@ -172,10 +175,14 @@
     }
     .card .desc {
       margin: 0 0 16px;
-      font-size: 13px;
+      font-size: 14px;
       color: var(--muted);
+      font-weight: bold;
+      font-style: italic;
     }
     .chart-wrap { position: relative; width: 100%; height: 320px; }
+    .card h3 { font-size: 18px; }
+    .kpi-sub, .pill, .subnav a, .footer, table, th, td, .controls label, select { font-size: 14px !important; }
     .chart-wrap.tall { height: 420px; }
     .chart-wrap.xtall { height: 520px; }
     .chart-wrap.short { height: 280px; }
@@ -344,12 +351,9 @@
       </div>
       <div class="grid-2" style="margin-bottom:20px;">
         <div class="card">
-          <h3>Densidad vs. internet en la vivienda</h3>
-          <p class="desc">Cada punto es una provincia. La Ciudad de Buenos Aires tiene una densidad muy alta.</p>
-          <div class="controls">
-            <label><input type="checkbox" id="toggleCABA" checked> Incluir CABA</label>
-          </div>
-          <div class="chart-wrap"><canvas id="chartDispersion"></canvas></div>
+          <h3>Internet en la vivienda por provincia</h3>
+          <p class="desc">Porcentaje de hogares con internet en cada provincia (2022). Pasá el mouse para ver también la densidad poblacional.</p>
+          <div class="chart-wrap tall"><canvas id="chartDispersion"></canvas></div>
         </div>
         <div class="card">
           <h3>Combustible para cocinar (Catamarca)</h3>
@@ -491,8 +495,9 @@
       palette: ['#2f6f62','#5aa897','#8bc7b8','#d9a66a','#d97a6a','#5b7fb8','#8a98a5','#b7c7a3','#e3c98a','#c48b84']
     };
 
-    Chart.defaults.font.family = '"DM Sans", system-ui, sans-serif';
-    Chart.defaults.color = '#4f5e59';
+    Chart.defaults.font.family = 'Arial, Helvetica, sans-serif';
+    Chart.defaults.font.size = 14;
+    Chart.defaults.color = '#2f3a2f';
     Chart.defaults.scale.grid.color = '#e8eeee';
     Chart.defaults.plugins.legend.labels.boxWidth = 12;
     Chart.defaults.plugins.legend.labels.usePointStyle = true;
@@ -545,22 +550,32 @@
       });
     }
 
-    // Radar Catamarca vs país
+    // Radar Catamarca vs país (reemplazado por barras comparativas para mejor lectura)
     function chartRadar() {
-      const labels = CENSO.catamarca_vs_pais.map(d => d.indicador.replace(' (% de hogares, salvo salud)', '').replace('Hogares con ', '').replace(' en la vivienda', ''));
+      const labels = CENSO.catamarca_vs_pais.map(d => d.indicador
+        .replace(' (% de hogares, salvo salud)', '')
+        .replace('Hogares con ', '')
+        .replace(' en la vivienda', '')
+        .replace('computadora, notebook o tablet', 'Computadora/tablet')
+        .replace('Cobertura de salud: obra social o prepaga (incluye PAMI)', 'Obra social/prepaga')
+        .replace('Población: Mujeres', 'Mujeres')
+        .replace('Población: Varones', 'Varones'));
       new Chart(document.getElementById('chartRadar'), {
-        type: 'radar',
+        type: 'bar',
         data: {
           labels,
           datasets: [
-            { label: 'Argentina', data: CENSO.catamarca_vs_pais.map(d => d.argentina), borderColor: colors.blue, backgroundColor: 'rgba(91,127,184,0.15)', pointBackgroundColor: colors.blue },
-            { label: 'Catamarca', data: CENSO.catamarca_vs_pais.map(d => d.catamarca), borderColor: colors.green, backgroundColor: 'rgba(47,111,98,0.18)', pointBackgroundColor: colors.green }
+            { label: 'Argentina', data: CENSO.catamarca_vs_pais.map(d => d.argentina), backgroundColor: '#1565c0', borderRadius: 4 },
+            { label: 'Catamarca', data: CENSO.catamarca_vs_pais.map(d => d.catamarca), backgroundColor: '#ef6c00', borderRadius: 4 }
           ]
         },
         options: {
           responsive: true, maintainAspectRatio: false,
-          scales: { r: { beginAtZero: true, max: 100, ticks: { stepSize: 20 } } },
-          plugins: { tooltip: { callbacks: { label: ctx => ' ' + ctx.dataset.label + ': ' + fmt1.format(ctx.parsed.r) + '%' } } }
+          plugins: { tooltip: { callbacks: { label: ctx => ' ' + ctx.dataset.label + ': ' + fmt1.format(ctx.parsed.y) + '%' } } },
+          scales: {
+            y: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%' }, title: { display: true, text: 'Porcentaje (%)' } },
+            x: { ticks: { maxRotation: 35, minRotation: 0 } }
+          }
         }
       });
     }
@@ -635,42 +650,40 @@
       }).join('');
     }
 
-    // Dispersión
-    let dispersionChart;
+    // Internet por provincia (reemplaza dispersión para mayor claridad)
     function chartDispersion() {
-      const ctx = document.getElementById('chartDispersion');
-      const build = (includeCABA) => {
-        const rows = CENSO.densidad_internet.filter(d => includeCABA || d.provincia !== 'Ciudad Autónoma de Buenos Aires');
-        return rows.map(d => ({
-          x: d.densidad,
-          y: d.internet,
-          label: d.provincia,
-          r: d.provincia === 'Catamarca' ? 8 : 5,
-          bg: d.provincia === 'Catamarca' ? colors.sand : (d.provincia === 'Ciudad Autónoma de Buenos Aires' ? colors.coral : colors.teal)
-        }));
-      };
-      const render = (includeCABA) => {
-        const pts = build(includeCABA);
-        if (dispersionChart) dispersionChart.destroy();
-        dispersionChart = new Chart(ctx, {
-          type: 'bubble',
-          data: { datasets: [{ label: 'Provincias', data: pts, backgroundColor: pts.map(p=>p.bg), borderColor: pts.map(p=>p.bg) }] },
-          options: {
-            responsive: true, maintainAspectRatio: false,
-            plugins: {
-              legend: { display: false },
-              tooltip: { callbacks: { label: c => ` ${c.raw.label}: densidad ${fmt1.format(c.raw.x)} hab/km², internet ${fmt1.format(c.raw.y)}%` } }
-            },
-            scales: {
-              x: { title: { display: true, text: 'Densidad (hab/km²)' }, type: includeCABA ? 'logarithmic' : 'linear' },
-              y: { title: { display: true, text: '% hogares con internet' }, min: 40, max: 95 }
+      const rows = [...CENSO.densidad_internet].sort((a, b) => b.internet - a.internet);
+      new Chart(document.getElementById('chartDispersion'), {
+        type: 'bar',
+        data: {
+          labels: rows.map(d => d.provincia),
+          datasets: [{
+            label: '% hogares con internet',
+            data: rows.map(d => d.internet),
+            backgroundColor: rows.map(d => d.provincia === 'Catamarca' ? '#ef6c00' : '#2e7d32'),
+            borderRadius: 4
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true, maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: ctx => {
+                  const d = rows[ctx.dataIndex];
+                  return ` Internet: ${fmt1.format(d.internet)}% | Densidad: ${fmt1.format(d.densidad)} hab/km²`;
+                }
+              }
             }
+          },
+          scales: {
+            x: { min: 40, max: 100, ticks: { callback: v => v + '%' }, title: { display: true, text: '% de hogares con internet' } },
+            y: { ticks: { font: { size: 12 } } }
           }
-        });
-      };
-      const toggle = document.getElementById('toggleCABA');
-      render(toggle.checked);
-      toggle.addEventListener('change', () => render(toggle.checked));
+        }
+      });
     }
 
     // Cocina Catamarca (dona)
@@ -784,7 +797,7 @@
         type: 'doughnut',
         data: {
           labels,
-          datasets: [{ data: rows.map(d => d.argentina), backgroundColor: [colors.green, colors.sand, colors.coral, colors.slate], borderWidth: 2, borderColor: '#fff' }]
+          datasets: [{ data: rows.map(d => d.argentina), backgroundColor: ['#6a1b9a', '#00897b', '#f9a825', '#e53935'], borderWidth: 2, borderColor: '#fff' }]
         },
         options: {
           responsive: true, maintainAspectRatio: false,
