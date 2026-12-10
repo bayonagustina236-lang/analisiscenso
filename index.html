@@ -430,8 +430,8 @@
           <div class="chart-wrap xtall"><canvas id="chartPiramide"></canvas></div>
         </div>
         <div class="card">
-          <h3>Cobertura de salud (Argentina)</h3>
-          <p class="desc">Población en viviendas particulares según tipo de cobertura.</p>
+          <h3>Cobertura de salud (Argentina y Catamarca)</h3>
+          <p class="desc">Comparaci?n por tipo de cobertura de salud (cantidad de personas).</p>
           <div class="chart-wrap" style="height:300px;"><canvas id="chartSalud"></canvas></div>
           <h3 style="margin-top:22px;">Población por sexo registrado</h3>
           <p class="desc">Total país, Censo 2022.</p>
@@ -847,18 +847,31 @@
     // Salud
     function chartSalud() {
       const rows = CENSO.salud_sexo.filter(d => d.categoria.startsWith('Cobertura'));
-      const labels = rows.map(d => d.categoria.replace('Cobertura de salud: ', '').replace(' (incluye PAMI)', ''));
+      const labels = rows.map(d => d.categoria
+        .replace('Cobertura de salud: ', '')
+        .replace(' (incluye PAMI)', '')
+        .replace('programas o planes estatales', 'Programas/planes estatales')
+        .replace('obra social o prepaga', 'Obra social o prepaga')
+        .replace('No tiene', 'No tiene')
+        .replace('Se ignora', 'Se ignora'));
       new Chart(document.getElementById('chartSalud'), {
-        type: 'doughnut',
+        type: 'bar',
         data: {
           labels,
-          datasets: [{ data: rows.map(d => d.argentina), backgroundColor: ['#e65100', '#ffb74d', '#6d4c41', '#d84315'], borderWidth: 2, borderColor: '#fff' }]
+          datasets: [
+            { label: 'Argentina', data: rows.map(d => d.argentina), backgroundColor: '#fb8c00', borderRadius: 5 },
+            { label: 'Catamarca', data: rows.map(d => d.catamarca), backgroundColor: '#bf360c', borderRadius: 5 }
+          ]
         },
         options: {
           responsive: true, maintainAspectRatio: false,
+          animation: { duration: 700 },
           plugins: {
-            legend: { position: 'bottom' },
-            tooltip: { callbacks: { label: ctx => { const total = ctx.dataset.data.reduce((a,b)=>a+b,0); return ` ${ctx.label}: ${fmt.format(ctx.parsed)} (${fmt1.format(ctx.parsed/total*100)}%)`; } } }
+            tooltip: { callbacks: { label: ctx => ' ' + ctx.dataset.label + ': ' + fmt.format(ctx.parsed.y) + ' personas' } }
+          },
+          scales: {
+            y: { beginAtZero: true, ticks: { callback: v => compact(v) }, title: { display: true, text: 'Personas' } },
+            x: { ticks: { maxRotation: 20, minRotation: 0 } }
           }
         }
       });
@@ -886,21 +899,40 @@
 
     // Mayores 65
     function chartMayores() {
-      new Chart(document.getElementById('chartMayores'), {
+      const labelsFull = CENSO.mayores_65.map(d => d.anio);
+      const argFull = CENSO.mayores_65.map(d => d.argentina);
+      const catFull = CENSO.mayores_65.map(d => d.catamarca);
+      const ctx = document.getElementById('chartMayores');
+
+      const chart = new Chart(ctx, {
         type: 'line',
         data: {
-          labels: CENSO.mayores_65.map(d => d.anio),
+          labels: [labelsFull[0]],
           datasets: [
-            { label: 'Argentina', data: CENSO.mayores_65.map(d => d.argentina), borderColor: '#e65100', backgroundColor: 'rgba(230,81,0,0.10)', tension: 0.25, pointRadius: 4 },
-            { label: 'Catamarca', data: CENSO.mayores_65.map(d => d.catamarca), borderColor: '#6d4c41', backgroundColor: 'rgba(109,76,65,0.10)', tension: 0.25, pointRadius: 4 }
+            { label: 'Argentina', data: [argFull[0]], borderColor: '#e65100', backgroundColor: 'rgba(230,81,0,0.10)', tension: 0.25, pointRadius: 4, pointHoverRadius: 6 },
+            { label: 'Catamarca', data: [catFull[0]], borderColor: '#6d4c41', backgroundColor: 'rgba(109,76,65,0.10)', tension: 0.25, pointRadius: 4, pointHoverRadius: 6 }
           ]
         },
         options: {
           responsive: true, maintainAspectRatio: false,
-          plugins: { tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${fmt1.format(ctx.parsed.y)}%` } } },
-          scales: { y: { ticks: { callback: v => v + '%' }, suggestedMin: 5, suggestedMax: 14 } }
+          animation: { duration: 450 },
+          plugins: { tooltip: { callbacks: { label: ctx => ' ' + ctx.dataset.label + ': ' + fmt1.format(ctx.parsed.y) + '%' } } },
+          scales: {
+            y: { min: 5, max: 14, ticks: { callback: v => v + '%' } },
+            x: { ticks: { maxRotation: 0 } }
+          }
         }
       });
+
+      let i = 1;
+      const timer = setInterval(() => {
+        if (i >= labelsFull.length) { clearInterval(timer); return; }
+        chart.data.labels.push(labelsFull[i]);
+        chart.data.datasets[0].data.push(argFull[i]);
+        chart.data.datasets[1].data.push(catFull[i]);
+        chart.update();
+        i += 1;
+      }, 700);
     }
 
     // Embudo (barras horizontales)
